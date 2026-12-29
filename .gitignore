@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.xlsx
+*.xlsm
+*.csv
+*.pdf
+*.docx
+*.msg
+*terms*.txt
+private*/
