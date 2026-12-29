@@ -1,3 +1,6 @@
 h3==4.5.0
+numpy==2.3.1
+pandas==2.3.1
 scikit-learn==1.8.0
+scipy==1.16.0
 statsmodels==0.14.5
