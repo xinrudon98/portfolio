@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Wildfire concentration simulator (illustrative demo)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="flag">
+      <b>Illustrative demo.</b> All data, places and settings are invented. This is not the production system.
+    </div>
+    <div class="page">
+      <h1>Wildfire concentration simulator</h1>
+      <p class="sub">
+        A BallTree finds nearby properties, DBSCAN groups them, and Monte Carlo events show how clustering
+        drives extreme loss.
+      </p>
+
+      <div class="controls card">
+        <label
+          >Fire spread distance: <output id="dO"></output
+          ><input id="dist" type="range" min="20" max="70" value="42"
+        /></label>
+        <label
+          >Spread strength: <output id="sO"></output
+          ><input id="str" type="range" min="10" max="80" value="45"
+        /></label>
+        <label
+          >Events to simulate<select id="n">
+            <option>1000</option>
+            <option selected>3000</option>
+            <option>5000</option>
+          </select></label
+        >
+        <button class="main" id="run">Run simulation</button><button id="one">Show another event</button>
+      </div>
+      <div class="row">
+        <div class="card" style="flex: 1 1 380px">
+          <h2>Clustered portfolio: one sample event</h2>
+          <canvas
+            id="c0"
+            width="1040"
+            height="470"
+            style="width: 100%"
+            role="img"
+            aria-label="Clustered portfolio, one simulated fire"
+          ></canvas>
+        </div>
+        <div class="card" style="flex: 1 1 380px">
+          <h2>Spread-out portfolio: one sample event</h2>
+          <canvas
+            id="c1"
+            width="1040"
+            height="470"
+            style="width: 100%"
+            role="img"
+            aria-label="Spread-out portfolio, one simulated fire"
+          ></canvas>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background: #257de0; border-radius: 50%"></i>Not affected</span
+        ><span><i class="sw" style="background: #f47230; border-radius: 50%"></i>Burned in this event</span
+        ><span
+          ><i class="sw" style="background: #e6e6e2; border: 1px solid #666"></i>DBSCAN cluster: at least 6
+          properties within the spread distance</span
+        >
+      </div>
+      <div class="row" style="margin-top: 14px">
+        <div class="card" style="flex: 2 1 600px">
+          <h2>How often does an event destroy at least this share of the portfolio?</h2>
+          <svg
+            id="ch"
+            viewBox="0 0 760 270"
+            width="100%"
+            role="img"
+            aria-label="Exceedance curves for both portfolios"
+          ></svg>
+        </div>
+        <div class="card" style="flex: 1 1 300px">
+          <h2>Simulated loss, share of portfolio</h2>
+          <table id="t" class="nums"></table>
+          <p id="take" style="margin-bottom: 6px"></p>
+          <p id="eng" style="margin: 0; color: #666; font-size: 12.5px"></p>
+        </div>
+      </div>
+    </div>
+    <div id="tip" role="status"></div>
+    <script src="shared.js"></script>
+    <script src="wildfire-simulation.js"></script>
+  </body>
+</html>

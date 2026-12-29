@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Document intelligence agent (illustrative demo)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="flag">
+      <b>Illustrative demo.</b> All data, places and settings are invented. This is not the production system.
+    </div>
+    <div class="page">
+      <h1>Document intelligence agent</h1>
+      <p class="sub">
+        The model reads through tools and returns a structured answer. Code checks every field against the
+        source, and anything uncertain goes to a person.
+      </p>
+
+      <div class="controls">
+        <label>Document<select id="doc"></select></label><button id="back">Previous step</button
+        ><button class="main" id="fwd">Next step</button><button id="end">Show result</button
+        ><span id="pos" style="color: #666; align-self: center"></span>
+      </div>
+      <div class="row">
+        <div class="card" style="flex: 1 1 400px">
+          <h2>Source document</h2>
+          <div
+            id="src"
+            style="
+              font:
+                13px/1.9 Consolas,
+                monospace;
+            "
+          ></div>
+          <p class="sub" style="font-size: 12.5px; margin: 10px 0 0">
+            Highlighted lines are cited as evidence for a field.
+          </p>
+        </div>
+        <div class="card" style="flex: 1 1 560px">
+          <h2>Agent steps</h2>
+          <div id="tr"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px">
+        <h2 id="out"></h2>
+        <ul id="why" style="margin: 0 0 10px; padding-left: 18px"></ul>
+        <table id="f"></table>
+      </div>
+      <p class="sub" style="margin: 10px 0 14px">
+        These three runs replay scripted replies with deliberate mistakes to show the safeguards.
+      </p>
+      <div class="row">
+        <div class="card" style="flex: 1 1 560px">
+          <h2 id="evh"></h2>
+          <table id="ev" class="nums"></table>
+          <details>
+            <summary>Results by document type</summary>
+            <table id="kind" class="nums"></table>
+          </details>
+        </div>
+        <div class="card" style="flex: 1 1 480px">
+          <h2>Bad answers caught by the checks</h2>
+          <div id="sg"></div>
+        </div>
+      </div>
+    </div>
+    <div id="tip" role="status"></div>
+    <script src="shared.js"></script>
+    <script src="document-data.js"></script>
+    <script src="document-intelligence.js"></script>
+  </body>
+</html>

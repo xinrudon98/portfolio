@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Pricing and forecasting lab (illustrative demo)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="flag">
+      <b>Illustrative demo.</b> All data, places and settings are invented. This is not the production system.
+    </div>
+    <div class="page">
+      <h1>Pricing and forecasting lab</h1>
+      <p class="sub">
+        Credibility weighting, OLS and Gamma GLM pricing models, and shared metric definitions, all calculated
+        in the browser.
+      </p>
+
+      <div class="controls">
+        <label>Product<select id="fp"></select></label><label>Risk band<select id="fr"></select></label
+        ><label>Region<select id="fg"></select></label><button id="reset">Clear filters</button
+        ><button class="main" id="csv">Export filtered rows (CSV)</button>
+      </div>
+      <div class="row">
+        <div class="card kpi"><b id="kpi1"></b><span>Submissions</span></div>
+        <div class="card kpi"><b id="kpi2"></b><span>Quoted</span></div>
+        <div class="card kpi"><b id="kpi3"></b><span>Bound</span></div>
+        <div class="card kpi"><b id="kpi4"></b><span>Quote-to-bind rate</span></div>
+      </div>
+      <div class="row" style="margin-top: 14px">
+        <div class="card" style="flex: 1 1 520px">
+          <h2>Quote-to-bind rate: observed and credibility-weighted</h2>
+          <label style="font-size: 12.5px; color: #666"
+            >Credibility constant K: <output id="kO"></output>
+            <input
+              id="K"
+              type="range"
+              min="0"
+              max="300"
+              step="10"
+              value="60"
+              style="vertical-align: middle" /></label
+          ><svg
+            id="cr"
+            viewBox="0 0 580 262"
+            width="100%"
+            role="group"
+            aria-label="Observed and credibility-weighted quote-to-bind rate by producer"
+          ></svg>
+          <div class="legend">
+            <span
+              ><i class="sw" style="background: #fff; border: 2px solid #257de0; border-radius: 50%"></i
+              >Observed</span
+            ><span
+              ><i class="sw" style="background: #257de0; border-radius: 50%"></i>Weighted: Z = n / (n +
+              K)</span
+            >
+          </div>
+        </div>
+        <div class="card" style="flex: 1 1 480px">
+          <h2>Premium regression: OLS and Gamma GLM</h2>
+          <table id="reg" class="nums"></table>
+          <p id="fit" style="margin: 10px 0 0"></p>
+          <p class="sub" style="margin: 6px 0 0; font-size: 12.5px">
+            Both models find the effects, but converting OLS back from the log scale understates the total.
+            The data is generated from the true effects. Filters do not change it.
+          </p>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 14px">
+        <div class="card" style="flex: 2 1 600px">
+          <h2>Quoted and bound submissions by month</h2>
+          <svg
+            id="m"
+            viewBox="0 0 720 260"
+            width="100%"
+            role="group"
+            aria-label="Monthly quoted and bound submissions"
+          ></svg>
+          <div class="legend">
+            <span><i class="sw" style="background: #257de0"></i>Quoted</span
+            ><span><i class="sw" style="background: #f47230"></i>Bound</span>
+          </div>
+        </div>
+        <div class="card" style="flex: 1 1 330px">
+          <h2>Quote-to-bind rate by risk band</h2>
+          <svg
+            id="b"
+            viewBox="0 0 380 250"
+            width="100%"
+            role="group"
+            aria-label="Quote-to-bind rate by risk band"
+          ></svg>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px">
+        <h2>Producers compared with peers of similar volume</h2>
+        <table id="p"></table>
+      </div>
+      <details class="card">
+        <summary>Definitions and monthly table</summary>
+        <p>
+          Quoted includes every submission that received a quote, whether or not it was bound. Quote-to-bind
+          rate is bound divided by quoted.
+        </p>
+        <table id="mt"></table>
+      </details>
+    </div>
+    <div id="tip" role="status"></div>
+    <script src="shared.js"></script>
+    <script src="analytics-dashboard.js"></script>
+  </body>
+</html>
