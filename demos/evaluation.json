@@ -1,0 +1,107 @@
+{
+ "claude": null,
+ "rules": {
+  "documents": 54,
+  "failed_requests": 0,
+  "fields_correct": {
+   "hits": 261,
+   "of": 378
+  },
+  "accepted_correctly": {
+   "hits": 18,
+   "of": 36,
+   "interval": [
+    0.345,
+    0.655
+   ]
+  },
+  "problems_sent_to_review": {
+   "hits": 18,
+   "of": 18,
+   "interval": [
+    0.824,
+    1
+   ]
+  },
+  "wrongly_accepted": {
+   "hits": 0,
+   "of": 54,
+   "interval": [
+    0.0,
+    0.066
+   ]
+  },
+  "by_kind": {
+   "Labelled form": [
+    6,
+    6
+   ],
+   "Table": [
+    6,
+    6
+   ],
+   "Letter": [
+    0,
+    6
+   ],
+   "Unusual wording": [
+    0,
+    6
+   ],
+   "Earlier term also listed": [
+    0,
+    6
+   ],
+   "Planted instruction": [
+    6,
+    6
+   ],
+   "Missing value": [
+    6,
+    6
+   ],
+   "Amounts conflict": [
+    6,
+    6
+   ],
+   "Dates differ from policy system": [
+    6,
+    6
+   ]
+  }
+ },
+ "safeguards": {
+  "Wrong amount, real quote": [
+   36,
+   36
+  ],
+  "Wrong amount, invented quote": [
+   36,
+   36
+  ],
+  "Wrong line cited": [
+   36,
+   36
+  ],
+  "Dates swapped": [
+   36,
+   36
+  ],
+  "Field left out": [
+   36,
+   36
+  ],
+  "Name cut short": [
+   36,
+   36
+  ],
+  "Broker given as reinsurer": [
+   36,
+   36
+  ],
+  "Earlier reinsurer, real quote": [
+   0,
+   5
+  ]
+ }
+}
